@@ -1,0 +1,104 @@
+diff --git a/robotd-params/src/lib.rs b/robotd-params/src/lib.rs
+--- a/robotd-params/src/lib.rs
++++ b/robotd-params/src/lib.rs
+@@ -1558,7 +1558,8 @@
+ impl FollowTarget {
+     /// The detectors this target needs `mediad` to run. **A person target runs the duck's too**:
+     /// COCO's person class calls a distant duck a person, and the duck detector is what says
+-    /// which "people" are ducks (`[follow] duck_veto`).
++    /// which "people" are ducks (`[follow] duck_veto`). `FollowParams::detect` omits the
++    /// optional duck detector for a person target when that veto is explicitly disabled.
+     pub fn detectors(self) -> Vec<String> {
+         match self {
+             Self::Duck => vec!["duck".to_owned()],
+@@ -1610,6 +1611,7 @@
+     /// Ignore anything whose foot projects farther than this, metres.
+     pub max_range_m: f64,
+     /// A person box this much covered by a duck box is the duck, 0–1.
++    /// Zero disables the veto and lets a person target run without a duck detector.
+     pub duck_veto: f64,
+     /// Forward speed per metre of distance left, 1/s.
+     pub k_dist: f64,
+@@ -1653,7 +1655,11 @@
+     /// The half of this section `mediad` needs, as the wire carries it.
+     pub fn detect(&self) -> duck_ipc_proto::DetectParams {
+         duck_ipc_proto::DetectParams {
+-            detectors: self.target.detectors(),
++            detectors: if self.target == FollowTarget::Person && self.duck_veto == 0.0 {
++                vec!["person".to_owned()]
++            } else {
++                self.target.detectors()
++            },
+             search_hz: self.search_hz,
+             track_hz: self.track_hz,
+         }
+@@ -4316,6 +4322,24 @@
+     /// The registry is the right thing to check against rather than `PolicyParams`'s fields,
+     /// because it is itself pinned complete against serde's own field list.
+     #[test]
++    fn follow_detector_subscription_respects_the_explicit_duck_veto_switch() {
++        for (target, duck_veto, expected) in [
++            (FollowTarget::Person, 0.0, vec!["person"]),
++            (FollowTarget::Person, 0.5, vec!["duck", "person"]),
++            (FollowTarget::Duck, 0.0, vec!["duck"]),
++            (FollowTarget::Duck, 0.5, vec!["duck"]),
++            (FollowTarget::Any, 0.0, vec!["duck", "person"]),
++            (FollowTarget::Any, 0.5, vec!["duck", "person"]),
++        ] {
++            let follow = FollowParams { target, duck_veto, ..Default::default() };
++            assert!(follow.check().is_none());
++            assert_eq!(follow.detect().detectors, expected);
++        }
++        let person = FollowParams { target: FollowTarget::Person, ..Default::default() };
++        assert_eq!(person.detect().detectors, vec!["duck", "person"]);
++    }
++
++    #[test]
+     fn every_slot_is_a_registry_key() {
+         for slot in super::Slot::ALL {
+             let key = slot.config_key();
+diff --git a/robotd/src/follow.rs b/robotd/src/follow.rs
+--- a/robotd/src/follow.rs
++++ b/robotd/src/follow.rs
+@@ -21,7 +21,8 @@
+ //!
+ //! **A person box on a duck is the duck.** COCO's person class calls a distant duck a person, so a
+ //! person target runs the duck detector too and a person box mostly covered by a duck box
+-//! (`duck_veto`) is dropped before anything else sees it.
++//! (`duck_veto`) is dropped before anything else sees it. Setting `duck_veto = 0`
++//! explicitly disables this optional disambiguation and its duck-model dependency.
+ //!
+ //! **A foot below the picture is nearer than it looks.** Close up — a person at 30 cm fills the
+ //! frame — the box's bottom edge is the frame's, and the foot ray lands at the far edge of what the
+@@ -289,6 +290,7 @@
+         .filter(|o| params.target.accepts(&o.label))
+         .filter(|o| {
+             o.label != "person"
++                || params.duck_veto == 0.0
+                 || !ducks
+                     .iter()
+                     .any(|d| coverage(o.box_px, *d) >= params.duck_veto)
+@@ -715,6 +717,23 @@
+         assert_eq!(found[0].label, "person");
+     }
+ 
++    #[test]
++    fn zero_duck_veto_keeps_people_even_when_a_duck_box_overlaps() {
++        let fk = HeadFk::alpha();
++        let pose = standing();
++        let floor = floor_z(&pose, kinematics::Model::alpha().trunk_height_m());
++        let duck = object("duck", [100.0, 400.0, 200.0, 560.0], [0.0, 0.3]);
++        let person = object("person", [98.0, 395.0, 205.0, 562.0], [0.0, 0.3]);
++        let p = FollowParams {
++            target: robotd_params::FollowTarget::Person,
++            duck_veto: 0.0,
++            ..params()
++        };
++        let found = candidates(&fk, &[duck, person], &pose, floor, &p);
++        assert_eq!(found.len(), 1, "{found:?}");
++        assert_eq!(found[0].label, "person");
++    }
++
+     /// The whole tick: a duck seen ahead and to the right is locked on, looked at and turned to
+     /// on the right — the signs that matter on a robot.
+     #[test]

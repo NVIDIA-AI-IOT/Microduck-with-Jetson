@@ -1,0 +1,69 @@
+{
+  "name": "rtx-pro",
+  "description": "RTX PRO workstation: Nemotron-3.5-Bolt-E4B-4GB (same Q4_K_M GGUF as the Jetson) in llama.cpp, Cosmos3-Edge in vLLM, on the selected model GPU (default 1).",
+  "model_dir": "~/models/microduck",
+  "roles": {
+    "llm": {
+      "api": "openai-chat",
+      "base_url": "http://127.0.0.1:18080/v1",
+      "model": "nemotron-bolt",
+      "service": "llm",
+      "context": 65536,
+      "context_check": "llamacpp-props",
+      "thinking": false,
+      "conversational_mode": true,
+      "max_tokens": 500,
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 0,
+        "min_p": 0.0,
+        "repeat_penalty": 1.08,
+        "repeat_last_n": 64
+      }
+    },
+    "vlm": {
+      "api": "openai-chat-vision",
+      "base_url": "http://127.0.0.1:18200/v1",
+      "model": "cosmos3-edge",
+      "service": "vision",
+      "context": 16384,
+      "context_check": "openai-models",
+      "thinking": false,
+      "max_tokens": 256,
+      "max_image_side": 768,
+      "sampling": {"temperature": 0.2}
+    }
+  },
+  "services": {
+    "llm": {
+      "kind": "docker",
+      "container": "microduck-llm",
+      "image": "ghcr.io/ggml-org/llama.cpp:server-cuda13-b11459",
+      "gpus": "device={model_gpu}",
+      "publish": ["127.0.0.1:18080:8080"],
+      "volumes": ["{model_dir}/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB:/models:ro"],
+      "args": ["-m", "/models/Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf", "--alias", "{model}",
+               "--host", "0.0.0.0", "--port", "8080", "-c", "{context}",
+               "-ngl", "999", "-np", "1", "--jinja"],
+      "requires": ["{model_dir}/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf"],
+      "startup_timeout_s": 300
+    },
+    "vision": {
+      "kind": "docker",
+      "container": "microduck-vlm",
+      "image": "vllm/vllm-openai:cosmos3",
+      "gpus": "device={model_gpu}",
+      "publish": ["127.0.0.1:18200:8000"],
+      "volumes": ["{model_dir}/Cosmos3-Edge:/models/Cosmos3-Edge:ro"],
+      "docker_options": ["--ipc=host"],
+      "args": ["/models/Cosmos3-Edge", "--served-model-name", "{model}",
+               "--host", "0.0.0.0", "--port", "8000", "--max-model-len", "{context}",
+               "--gpu-memory-utilization", "0.2", "--max-num-seqs", "2",
+               "--mm-processor-kwargs", "{{\"do_resize\": true, \"min_pixels\": 4096, \"max_pixels\": 1048576}}",
+               "--limit-mm-per-prompt", "{{\"image\": 1, \"video\": 0}}"],
+      "requires": ["{model_dir}/Cosmos3-Edge/config.json"],
+      "startup_timeout_s": 900
+    }
+  }
+}

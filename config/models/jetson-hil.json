@@ -1,0 +1,103 @@
+{
+  "name": "jetson-hil",
+  "description": "Jetson HIL with local Nemotron Bolt E2B and Cosmos3-Edge INT4 through TensorRT Edge-LLM",
+  "roles": {
+    "llm": {
+      "api": "openai-chat",
+      "base_url": "http://127.0.0.1:18080/v1",
+      "model": "nemotron-e2b",
+      "service": "llm",
+      "context": 65536,
+      "action_replies": true,
+      "context_check": "llamacpp-props",
+      "thinking": false,
+      "sampling": {
+        "temperature": 0.6,
+        "top_p": 0.95
+      }
+    },
+    "vlm": {
+      "api": "openai-chat-vision",
+      "base_url": "http://127.0.0.1:18200/v1",
+      "model": "cosmos3-edge-int4",
+      "service": "vision",
+      "context": 2304,
+      "context_check": "openai-models",
+      "thinking": false,
+      "max_tokens": 200,
+      "max_image_side": 704,
+      "timeout_s": 180,
+      "target_location_max_age_s": 5.0,
+      "sampling": {
+        "temperature": 0.2
+      }
+    }
+  },
+  "services": {
+    "llm": {
+      "kind": "process",
+      "command": [
+        "llama-server"
+      ],
+      "args": [
+        "-m",
+        "{model_dir}/Nemotron-3.5-Bolt-E2B-Q4_K_M.gguf",
+        "--alias",
+        "{model}",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "18080",
+        "-ngl",
+        "99",
+        "-np",
+        "1",
+        "-c",
+        "{context}",
+        "-t",
+        "3",
+        "-b",
+        "128",
+        "-ub",
+        "64",
+        "--cache-ram",
+        "0",
+        "--jinja",
+        "--reasoning",
+        "off",
+        "--ctx-checkpoints",
+        "0",
+        "-ctk",
+        "q4_0",
+        "-ctv",
+        "q4_0",
+        "-fa",
+        "on",
+        "--cpu-moe",
+        "--no-warmup",
+        "--load-mode",
+        "mmap",
+        "--no-repack",
+        "--no-host"
+      ],
+      "startup_timeout_s": 240
+    },
+    "vision": {
+      "kind": "process",
+      "command": [
+        "{model_dir}/../trtedge-venv/bin/python"
+      ],
+      "args": [
+        "{root}/scripts/models/cosmos3_runtime.py",
+        "serve",
+        "--runtime",
+        "{model_dir}/.."
+      ],
+      "requires": [
+        "{model_dir}/cosmos3-edge-int4/config.json"
+      ],
+      "startup_timeout_s": 240
+    }
+  },
+  "model_dir": "data/jetson-runtime/models"
+}

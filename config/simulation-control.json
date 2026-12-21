@@ -1,0 +1,23 @@
+{
+  "execution_mode": "supervised",
+  "battery_min_percent": 10,
+  "cpu_max_c": 100,
+  "motor_max_c": 60,
+  "default_motion_seconds": 2,
+  "default_turn_seconds": 3,
+  "max_motion_seconds": 10,
+  "max_angle_turn_seconds": 15,
+  "forward_speed_mps": 0.3,
+  "reverse_speed_mps": 0.4,
+  "turn_speed_radps": 0.8,
+  "sim_turn_forward_speed_mps": 0.15,
+  "seconds_per_step": null,
+  "health_poll_seconds": 1,
+  "lease_ttl_seconds": 1,
+  "drive_stop_grace_seconds": 0.2,
+  "agent_max_iterations": 8,
+  "agent_timeout_seconds": 120,
+  "agent_max_tokens": 512,
+  "history_max_turns": 5,
+  "lease_preparation_seconds": 20
+}

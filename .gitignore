@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# Python/tool caches and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv
+.venv-license
+venv
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+node_modules/
+.DS_Store
+
+# Local credentials and configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+
+# Native outputs and downloaded model/media binaries
+/native/build/
+*.o
+*.so
+*.a
+*.engine
+*.plan
+*.gguf
+*.safetensors
+*.onnx
+*.pt
+*.pth
+*.bin
+*.mp4
+*.avi
+*.webm
+*.mkv
+*.mov
+
+# Local runtime data is private to the device.
+/data/*

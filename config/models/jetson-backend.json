@@ -1,0 +1,72 @@
+{
+  "name": "jetson-backend",
+  "description": "Jetson backend with Nemotron planner; configure a vision API separately",
+  "roles": {
+    "llm": {
+      "api": "openai-chat",
+      "base_url": "http://127.0.0.1:18080/v1",
+      "model": "nemotron-e2b",
+      "service": "llm",
+      "context": 65536,
+      "action_replies": true,
+      "context_check": "llamacpp-props",
+      "thinking": false,
+      "sampling": {
+        "temperature": 0.6,
+        "top_p": 0.95
+      }
+    },
+    "vlm": null
+  },
+  "services": {
+    "llm": {
+      "kind": "process",
+      "command": [
+        "llama-server"
+      ],
+      "args": [
+        "-m",
+        "{model_dir}/Nemotron-3.5-Bolt-E2B-Q4_K_M.gguf",
+        "--alias",
+        "{model}",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "18080",
+        "-ngl",
+        "99",
+        "-np",
+        "1",
+        "-c",
+        "{context}",
+        "-t",
+        "3",
+        "-b",
+        "128",
+        "-ub",
+        "64",
+        "--cache-ram",
+        "0",
+        "--jinja",
+        "--reasoning",
+        "off",
+        "--ctx-checkpoints",
+        "0",
+        "-ctk",
+        "q4_0",
+        "-ctv",
+        "q4_0",
+        "-fa",
+        "on",
+        "--cpu-moe",
+        "--no-warmup",
+        "--load-mode",
+        "mmap",
+        "--no-repack",
+        "--no-host"
+      ],
+      "startup_timeout_s": 240
+    }
+  },
+  "model_dir": "data/jetson-runtime/models"
+}

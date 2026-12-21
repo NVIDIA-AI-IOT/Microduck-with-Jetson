@@ -1,0 +1,77 @@
+{
+  "robot_status": {
+    "name": "robot_status",
+    "description": "Read current robot health, posture, control and configured motion capabilities. No movement.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "robot_action": {
+    "name": "robot_action",
+    "description": "Perform a posture change, stop, or timed walking/turning. Ensures standing before motion and stops afterward. An omitted duration uses operator settings. Steps require calibration.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "back",
+            "forward",
+            "sit",
+            "stand",
+            "stop",
+            "turn_left",
+            "turn_right"
+          ]
+        },
+        "seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "steps": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "play_sound": {
+    "name": "play_sound",
+    "description": "Produce one short duck vocalization. No movement; full song playback is unavailable.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "inspect_scene": {
+    "name": "inspect_scene",
+    "description": "Ask Cosmos about one fresh camera image. Uses the current view by default. An explicit saved viewpoint holds the head at a commissioned pose while capturing, without walking; discover names with robot_status.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "viewpoint": {
+          "type": "string",
+          "minLength": 1,
+          "description": "current (default), or an exact saved viewpoint name from robot_status. A saved view moves the head only when explicitly requested."
+        }
+      },
+      "required": [
+        "question"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

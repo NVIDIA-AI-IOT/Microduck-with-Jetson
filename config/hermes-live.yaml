@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# Standard Hermes profile. Operator edits in data/hermes-live survive upgrades.
+model:
+  provider: custom
+  context_length: 65536
+plugins:
+  enabled: [microduck]
+skills:
+  auto_load: ["microduck:operate"]
+memory:
+  memory_enabled: false
+  user_profile_enabled: false
+compression:
+  enabled: false
+agent:
+  auto_recovery_cycles: 0
+tools:
+  tool_search:
+    enabled: "off"
+security:
+  allow_lazy_installs: false

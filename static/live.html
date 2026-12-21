@@ -1,0 +1,140 @@
+<!doctype html>
+<!--
+SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-License-Identifier: Apache-2.0
+-->
+
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Microduck · Hermes Agent</title>
+  <link rel="stylesheet" href="/live.css">
+  <script src="/stock_control.js" defer></script>
+  <script src="/live_camera.js" defer></script>
+  <script type="module" src="/live.js"></script>
+</head>
+<body class="hermes-dashboard">
+  <main class="studio">
+    <div class="media-panel">
+      <header class="camera-header">
+        <div class="brand"><span class="duck-mark" aria-hidden="true">◒</span><h1 id="robot-name">Microduck</h1></div>
+        <div class="view-controls"><button id="open-robot-connection" class="provider-button" type="button" title="Choose Isaac Sim or Physical Microduck">Connect</button><div id="scene-controls" class="scene-controls" hidden><label class="sr-only" for="camera-view">Camera view</label><select id="camera-view"><option value="robot">Robot POV</option></select><a id="open-scene" target="_blank" rel="noopener noreferrer">Open viewport ↗</a></div><span class="live-badge" id="live-badge"><i></i><span id="live-label">CONNECTING</span></span><button class="icon-button" id="fit-view" title="Switch between full view and filling the screen" aria-label="Fill camera view">⛶</button></div>
+      </header>
+      <div class="media-content">
+        <section class="camera" aria-label="Live camera from MicroDuck">
+          <video id="camera-feed" autoplay muted playsinline aria-label="Live view from the MicroDuck camera"></video>
+          <img id="scene-feed" alt="Connected robot camera view" hidden>
+          <div id="scene-empty" class="scene-empty" role="status" hidden>Connecting to the camera…</div>
+          <div class="camera-shade"></div>
+          <div id="camera-empty" class="camera-empty" role="status"><span class="connection-orbit"></span><h2>Connecting to your duck</h2><p>The live view will appear here.</p></div>
+        </section>
+        <section id="tof-panel" class="tof-panel" aria-labelledby="tof-title" hidden>
+          <div class="tof-body">
+            <div id="tof-grid" class="tof-grid" role="group" tabindex="0"
+                 aria-label="8 by 8 ToF zones. Arrow keys inspect a zone." aria-describedby="tof-key tof-zone-readout" hidden></div>
+            <div class="tof-summary">
+              <div class="tof-heading">
+                <h3 id="tof-title" class="tof-title" title="Time-of-flight distance sensor">ToF Sensor</h3>
+                <p id="tof-nearest"></p>
+              </div>
+              <p id="tof-status" role="status" hidden></p>
+              <p id="tof-forward" hidden></p>
+              <p id="tof-zone-readout" class="tof-zone-readout" hidden></p>
+              <ul id="tof-legend" class="tof-legend" aria-label="ToF return key" hidden>
+                <li><i data-range="close" aria-hidden="true"></i>≤20 cm</li>
+                <li><i data-range="near" aria-hidden="true"></i>21–50 cm</li>
+                <li><i data-range="far" aria-hidden="true"></i>&gt;50 cm</li>
+              </ul>
+              <span id="tof-key" class="sr-only">Distances in centimeters. A dash means no return; a cross means an unavailable reading. Select a cell or use the arrow keys to inspect it.</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <aside class="chat-panel" aria-labelledby="device-name">
+      <header class="chat-header">
+        <div class="chat-title"><img id="jetson-mark" class="jetson-mark" src="/images/jetson-orin-nano.png" width="56" height="40" alt="" hidden><span id="host-mark" class="host-mark" aria-hidden="true" hidden><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="18" height="18" rx="3"/><rect x="12" y="12" width="8" height="8" rx="1"/><path d="M12 3v4m8-4v4m-8 18v4m8-4v4M3 12h4m-4 8h4m18-8h4m-4 8h4"/></svg></span><h2 id="device-name">Connecting to backend…</h2></div>
+        <div class="chat-actions">
+          <button id="refresh-chat" class="refresh-button" type="button" title="Start a fresh conversation. Saved logs are kept." disabled><span aria-hidden="true">↻</span> Refresh chat</button>
+          <details id="demo-options">
+            <summary aria-label="Dashboard options" title="Dashboard options">⋯</summary>
+            <div class="options-menu">
+              <label for="dashboard-theme">Theme</label>
+              <select id="dashboard-theme"><option value="light">Light</option><option value="dark">Dark</option></select>
+              <button id="connection-settings" type="button">Choose Microduck…</button>
+              <button id="reset-demo" type="button" hidden>Reset scene and chat…</button>
+            </div>
+          </details>
+          <button id="stop" class="stop-button" type="button" aria-keyshortcuts="Escape" title="Stop movement and cancel the pending command (Esc). Does not cut servo power."><span aria-hidden="true">■</span> Stop</button>
+        </div>
+      </header>
+      <div class="chat-content">
+        <div class="conversation-content">
+          <p id="reset-status" role="status" hidden></p>
+          <div class="chat-state" hidden><span id="agent-dot"></span><span id="agent-status"></span></div>
+          <div id="movement-notice" class="movement-notice" role="status" hidden><strong id="movement-notice-title"></strong><p id="movement-notice-detail"></p></div>
+          <div class="messages" id="messages" role="log" aria-label="Conversation" aria-live="polite">
+            <article class="message assistant welcome"><p id="welcome-copy">Give MicroDuck a command or ask what it sees.</p></article>
+          </div>
+        </div>
+        <div class="composer">
+          <div id="saved-viewpoints" class="suggestions" aria-label="Saved camera viewpoints" hidden></div>
+          <div class="suggestions" aria-label="Suggested commands"><button type="button" data-motion data-prompt="Stand up.">Stand up</button><button type="button" data-motion data-prompt="Move forward for 10 seconds.">Forward 10s</button><button type="button" data-prompt="What is the duck's status?">Status</button><button type="button" data-prompt="Read the ToF distance sensor.">Distance sensor</button></div>
+          <form id="chat-form">
+            <label class="sr-only" for="message" id="message-label">Message Agent</label>
+            <textarea id="message" rows="1" maxlength="500" placeholder="Message Agent" autocomplete="off" spellcheck="true"></textarea>
+            <button id="send" type="submit" aria-label="Send message">↑</button>
+          </form>
+          <div id="chat-error" role="alert" hidden></div>
+        </div>
+      </div>
+    </aside>
+    <footer class="metrics-footer" tabindex="0" aria-label="Microduck and backend hardware telemetry; scroll horizontally for more">
+      <section class="metrics-row" aria-labelledby="duck-metrics-label">
+        <h2 id="duck-metrics-label"><i id="duck-status-dot"></i><span id="duck-device-name">Microduck</span></h2>
+        <dl class="metrics-items" aria-label="MicroDuck metrics">
+          <div class="metric"><dt class="sr-only">Connection</dt><dd id="robot-connection">Connecting</dd></div>
+          <div id="battery-metric" class="metric"><dt>Battery</dt><dd id="battery">—</dd></div>
+          <div class="metric"><dt>Posture</dt><dd id="posture">—</dd></div>
+          <div id="robot-health-metric" class="metric"><dt>Health</dt><dd id="robot-health">—</dd></div>
+          <div class="metric"><dt>Temp</dt><dd id="duck-temperature">—</dd></div>
+          <div class="metric camera-metric"><dt>Camera</dt><dd id="stream-info">—</dd></div>
+          <div class="metric"><dt>Pad</dt><dd id="gamepad-state">—</dd></div>
+          <div class="metric"><dt>Control</dt><dd id="shared-control-state">—</dd></div>
+        </dl>
+      </section>
+      <section class="metrics-row" aria-labelledby="host-metrics-label">
+        <h2 id="host-metrics-label">Host</h2>
+        <dl class="metrics-items" aria-label="Backend hardware metrics">
+          <div id="host-cpu-metric" class="metric" title="Overall CPU utilization" hidden><dt>CPU</dt><dd id="host-cpu">—</dd></div>
+          <div id="host-gpu-metric" class="metric" title="GPU utilization" hidden><dt>GPU</dt><dd id="host-gpu">—</dd></div>
+          <div id="host-memory-metric" class="metric" hidden><dt>RAM</dt><dd id="host-memory">—</dd></div>
+          <div id="host-temperature-metric" class="metric" title="Chip temperature" hidden><dt>Temp</dt><dd id="host-temperature">—</dd></div>
+        </dl>
+      </section>
+    </footer>
+  </main>
+  <dialog id="connection-dialog" class="connection-dialog" aria-labelledby="connection-title" aria-describedby="connection-help">
+    <form id="connection-form">
+      <h2 id="connection-title">Choose your Microduck</h2>
+      <p id="connection-help">Where would you like to connect?</p>
+      <fieldset class="connection-options">
+        <legend class="sr-only">Microduck connection</legend>
+        <label class="connection-option" for="connection-simulation">
+          <input id="connection-simulation" type="radio" name="robot-mode" value="simulation" checked>
+          <span><strong>Isaac Sim</strong><span class="connection-option-description">Microduck in simulation</span><span id="connection-simulation-state" class="connection-option-state">Checking connection…</span></span>
+        </label>
+        <label class="connection-option" for="connection-physical">
+          <input id="connection-physical" type="radio" name="robot-mode" value="physical">
+          <span><strong>Physical Microduck</strong><span class="connection-option-description">Camera on your real Microduck</span><span id="connection-physical-state" class="connection-option-state">Checking connection…</span></span>
+        </label>
+      </fieldset>
+      <p class="connection-note">Camera and robot readings switch together. Hermes uses the selected duck’s own camera.</p>
+      <p id="connection-message" role="status" aria-live="polite" hidden></p>
+      <div class="connection-actions"><button id="connection-cancel" type="button">Cancel</button><button id="connect-backend" type="submit">Connect</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

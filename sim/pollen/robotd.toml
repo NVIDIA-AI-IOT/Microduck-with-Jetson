@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+[policy]
+enabled = true
+walk = "/policies/velstand.onnx"
+stand = "none"
+sitstand = "/policies/alpha_sitstand.onnx"
+# Omitting this slot loads Pollen’s release default.
+ground_pick = "none"
+kick_left = "/policies/ball_kick_left.onnx"
+kick_right = "/policies/ball_kick_right.onnx"
+roulade = "/policies/roulade.onnx"
+
+# Idle look-around can open the beak while carrying; physical deployments need the same explicit setting.
+[idle]
+enabled = false
+
+[emotions]
+dir = "/src/microduck/robotd/emotions"
+
+[theremin]
+socket = "/runtime/tof.sock"
+
+# Simulated encoder reads are paced by Isaac. The watchdog still detects a stalled loop.
+[update_gate]
+min_achieved_hz = 0.0
+
+# The simulated walk policy stands still below about 0.23 m/s of straight-ahead command
+# (measured: no stepping at 0.21, full stepping at 0.25), while Pollen's follower slows in
+# proportion to the distance left. Keep its command above that threshold until it is
+# within a few centimetres of the stop distance. Keep this section last: the launchers
+# append the follow switch and socket to it.
+[follow]
+# Person following works with only its own detector. A positive veto requires both models.
+duck_veto = 0.0
+k_dist = 8.0
+vx_max = 0.3

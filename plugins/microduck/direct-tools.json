@@ -1,0 +1,53 @@
+{
+  "robot_look": {
+    "name": "robot_look",
+    "description": "Move only the robot's head to look up, down, left, right, or center. Use for look up and similar physical head requests, not document search. Does not walk or change seated posture. Runs once.",
+    "parameters": {
+      "type": "object",
+      "properties": {"direction": {"type": "string", "enum": ["up", "down", "left", "right", "center"]}},
+      "required": ["direction"], "additionalProperties": false
+    }
+  },
+  "robot_sequence": {
+    "name": "robot_sequence",
+    "description": "Run one to four requested actions in order. Put the action and any duration or angle inside the same actions entry. For “back up for 2 seconds”, use {\"actions\":[{\"action\":\"back\",\"duration_text\":\"2 seconds\"}]}. For “turn right” or “turn right a little”, use {\"actions\":[{\"action\":\"turn_right\"}]}. Direction alone is enough for a default turn. Ask only when the turn direction is missing. Run stop on its own. Ask for a time for distances, step counts, or angle targets the schema cannot express.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "actions": {
+          "type": "array", "minItems": 1, "maxItems": 4,
+          "items": {
+            "type": "object",
+            "properties": {
+              "action": {"type": "string", "enum": ["stand", "sit", "chirp", "forward", "back", "turn_left", "turn_right", "look_up", "look_down", "look_left", "look_right", "look_center", "stop"]},
+              "duration_text": {"type": "string", "minLength": 1, "maxLength": 80, "pattern": "\\S", "description": "Exact copied time phrase with units from the request or its unresolved clarification, such as “5 seconds”. For timed walking or turning only. Omit for a plain direction."}
+            },
+            "required": ["action"], "additionalProperties": false
+          }
+        }
+      },
+      "required": ["actions"], "additionalProperties": false
+    }
+  },
+  "robot_follow": {
+    "name": "robot_follow",
+    "description": "Switch the duck's native person-following mode. For “follow me”, set enabled to true. For “stop following”, set enabled to false. Use robot_status for questions about who the duck is following.",
+    "parameters": {
+      "type": "object",
+      "properties": {"enabled": {"type": "boolean"}},
+      "required": ["enabled"], "additionalProperties": false
+    }
+  },
+  "robot_clarify": {
+    "name": "robot_clarify",
+    "description": "Ask for a missing direction, such as left or right for “turn 20 degrees”. When the turn direction is known and no amount is given, use robot_sequence with the direction alone. This tool ends the turn without moving. Give pending_duration_text only if the operator supplied a time.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "question": {"type": "string", "minLength": 1, "maxLength": 300, "pattern": "\\S", "description": "Ask the missing direction. This question does not execute or confirm a movement."},
+        "pending_duration_text": {"type": "string", "minLength": 1, "maxLength": 80, "pattern": "\\S", "description": "Optional. When the current request specifies a duration, copy its exact time phrase, including units, for the next turn."}
+      },
+      "required": ["question"], "additionalProperties": false
+    }
+  }
+}

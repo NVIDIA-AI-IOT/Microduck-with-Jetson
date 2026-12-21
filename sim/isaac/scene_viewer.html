@@ -1,0 +1,80 @@
+<!doctype html>
+<!--
+SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-License-Identifier: Apache-2.0
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MicroDuck | Isaac scene</title>
+  <style>
+    body { margin: 0; padding: 16px; background: #182022; color: #fff; font: 16px system-ui; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    button { font: inherit; padding: 6px 12px; }
+    img { display: block; max-width: 100%; max-height: 85vh; touch-action: none; cursor: grab; }
+  </style>
+</head>
+<body>
+  <nav>
+    <button>Perspective</button>
+    <button>Top</button>
+    <button>Front</button>
+    <button>Side</button>
+  </nav>
+  <img id="scene" alt="Isaac scene. Drag to orbit and scroll to zoom." draggable="false">
+  <script>
+    const scene = document.querySelector('#scene');
+    const tokenQuery = location.search;
+    let previousPointer;
+    let orbit = [0, 0];
+    let zoom = 0;
+
+    function updateCamera(change) {
+      return fetch('/camera' + tokenQuery, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(change),
+      });
+    }
+
+    for (const button of document.querySelectorAll('button')) {
+      button.onclick = () => updateCamera({view: button.textContent.toLowerCase()});
+    }
+
+    scene.onpointerdown = event => {
+      scene.setPointerCapture(event.pointerId);
+      previousPointer = [event.clientX, event.clientY];
+    };
+    scene.onlostpointercapture = () => { previousPointer = undefined; };
+    scene.onpointermove = event => {
+      if (!previousPointer) return;
+      orbit[0] -= (event.clientX - previousPointer[0]) * 0.4;
+      orbit[1] += (event.clientY - previousPointer[1]) * 0.4;
+      previousPointer = [event.clientX, event.clientY];
+    };
+    scene.addEventListener('wheel', event => {
+      event.preventDefault();
+      zoom += Math.sign(event.deltaY) * 0.12;
+    }, {passive: false});
+
+    async function refresh() {
+      if (!document.hidden) {
+        if (orbit[0] || orbit[1] || zoom) {
+          const change = {orbit, zoom};
+          orbit = [0, 0];
+          zoom = 0;
+          try {
+            await updateCamera(change);
+          } catch {
+            // Keep refreshing if a single camera request fails.
+          }
+        }
+        scene.src = '/frame.jpg' + tokenQuery + '&t=' + Date.now();
+      }
+      setTimeout(refresh, 120);
+    }
+    refresh();
+  </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# Application image processing. The web server uses Python's standard library.
+Pillow>=10.2,<12
+opencv-python-headless==4.13.0.92
+numpy>=1.20

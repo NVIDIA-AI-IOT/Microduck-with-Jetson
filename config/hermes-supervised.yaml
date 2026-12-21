@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# Focused native Hermes profile for the supervised stock robot API.
+model:
+  provider: custom
+  context_length: 65536
+# Endpoint, model and sampling come from the active model profile
+# (config/models/*.json) and are sent with each request.
+plugins:
+  enabled: [microduck]
+skills:
+  auto_load: ["microduck:operate"]
+memory:
+  memory_enabled: false
+  user_profile_enabled: false
+compression:
+  enabled: false
+agent:
+  auto_recovery_cycles: 0
+  # The robot skill defines completion. Generic coding-agent persistence
+  # guidance can encourage a small model to poll an already answered status.
+  tool_use_enforcement: false
+  execution_guidance: false
+  task_completion_guidance: false
+  parallel_tool_call_guidance: false
+tools:
+  tool_search:
+    enabled: "off"
+security:
+  allow_lazy_installs: false

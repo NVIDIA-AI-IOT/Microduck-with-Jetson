@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "files": [
+    {
+      "path": "microduck_allcollisions_backlash.usd",
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/IsaacLab/Robots/PollenRobotics/MicroDuck/microduck_allcollisions_backlash.usd",
+      "sha256": "c1acc45caabc9c6b5845574c79e2c9cd3ae94cdcf625aeacce2e8bddd79cf516"
+    },
+    {
+      "path": "assets/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/Textures/t_tray_darkBlue_a01_alb.png",
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/Textures/t_tray_darkBlue_a01_alb.png",
+      "sha256": "5055c8505c0a3b7d18b202900cbefb5f3ebb2bfdd95e714ccca6e85928b2c27e",
+      "bytes": 1806880
+    },
+    {
+      "path": "assets/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/Textures/t_tray_darkBlue_a01_nor.png",
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/Textures/t_tray_darkBlue_a01_nor.png",
+      "sha256": "8fd13e11d2baca1a0670a7bf5c2387e1c88c41bc46de8ea2204c65d7cef1b736",
+      "bytes": 71950
+    },
+    {
+      "path": "assets/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/Textures/t_tray_darkBlue_a01_orm.png",
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/Textures/t_tray_darkBlue_a01_orm.png",
+      "sha256": "d3f27f7d991171ad601098cfe78df09fb017b17088e106a8f51a1dc0e3ed85c5",
+      "bytes": 2071681
+    },
+    {
+      "path": "assets/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/payloads/MuJoCo/disabled.usda",
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/payloads/MuJoCo/disabled.usda",
+      "sha256": "3b7f07c909107e9c9a89acc9f90e0ccecd2fa9ecae9bac930d732b423e4250bc",
+      "bytes": 4299
+    },
+    {
+      "path": "assets/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/payloads/MuJoCo/enabled.usda",
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/payloads/MuJoCo/enabled.usda",
+      "sha256": "47c5b5cdee1e223d5342f8d1f35beb5c64525c625f6731f53ac08225c79872a2",
+      "bytes": 5308
+    },
+    {
+      "path": "assets/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/payloads/Newton/disabled.usda",
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/payloads/Newton/disabled.usda",
+      "sha256": "3b7f07c909107e9c9a89acc9f90e0ccecd2fa9ecae9bac930d732b423e4250bc",
+      "bytes": 4299
+    },
+    {
+      "path": "assets/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/payloads/Newton/enabled.usda",
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/payloads/Newton/enabled.usda",
+      "sha256": "e019bf86d00a357792ab7a04d088f032d5f87244d0eabcb70e72e6e38c5958c2",
+      "bytes": 4977
+    },
+    {
+      "path": "assets/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/payloads/PhysX/disabled.usda",
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/payloads/PhysX/disabled.usda",
+      "sha256": "3b7f07c909107e9c9a89acc9f90e0ccecd2fa9ecae9bac930d732b423e4250bc",
+      "bytes": 4299
+    },
+    {
+      "path": "assets/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/payloads/PhysX/enabled.usda",
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/payloads/PhysX/enabled.usda",
+      "sha256": "7519a6785dc1ed547854a2813fa14bbf76cc2397932d60ee2fdae7b8b02c0ce3",
+      "bytes": 4691
+    },
+    {
+      "path": "assets/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/payloads/Physics/physics.usda",
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/payloads/Physics/physics.usda",
+      "sha256": "8820ba8c6b54de9b63b8f8a08053c074b211116b48ed6af98ad44620b05ba8c8",
+      "bytes": 4830
+    },
+    {
+      "path": "assets/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/payloads/base.usda",
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/payloads/base.usda",
+      "sha256": "68c257faa464eb5db1e3a713b4aa894280fc0f2f94ff8c928ababf0a3b446707",
+      "bytes": 10821
+    },
+    {
+      "path": "assets/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/payloads/geometries.usd",
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/payloads/geometries.usd",
+      "sha256": "6ceffc7e2742219138fe065be9a5e8e4618b5afa12b3947b3861b25929ef6176",
+      "bytes": 309422
+    },
+    {
+      "path": "assets/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/payloads/instances.usda",
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/payloads/instances.usda",
+      "sha256": "3341ea10cc53b21f5efb78baa76685dfb56b7f6e77c37491b887d356993142ff",
+      "bytes": 5969
+    },
+    {
+      "path": "assets/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/payloads/instances_mujoco.usda",
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/payloads/instances_mujoco.usda",
+      "sha256": "40ac80322da61a54ddb0c414b32012114e63aae542997cf641e7be750b3b6fc2",
+      "bytes": 6241
+    },
+    {
+      "path": "assets/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/payloads/instances_newton.usda",
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/payloads/instances_newton.usda",
+      "sha256": "446637c882c96294cb468057f3eef9e8dd1570f190b2b157f249f4c91b021874",
+      "bytes": 6092
+    },
+    {
+      "path": "assets/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/payloads/instances_physx.usda",
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/payloads/instances_physx.usda",
+      "sha256": "c36cbc824b4556f9bce1ff800853f408320cce2bf7b7019c2dd782bb3661dddd",
+      "bytes": 6109
+    },
+    {
+      "path": "assets/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/payloads/materials.usda",
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/payloads/materials.usda",
+      "sha256": "711b5b31c91f4e6d0bb7b343880463ef8900c61fdcb8448bafdfec1616aa6df6",
+      "bytes": 9467
+    },
+    {
+      "path": "assets/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/sm_kitchenware_tray_a01_01.usd",
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/sm_kitchenware_tray_a01_01.usd",
+      "sha256": "8ec55fcd335388fcde93daa12aafd3a1f6e0257e063642d249c1a668dadf8204",
+      "bytes": 21592
+    },
+    {
+      "path": "assets/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/source_assets/OmniPBR.mdl",
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Cooking_Gear/Tray_A01/source_assets/OmniPBR.mdl",
+      "sha256": "6e6b3acbccd236e21a6c29964a431d2a53e77251cc6b8b1bc975eb1c62da1781",
+      "bytes": 16010
+    },
+    {
+      "path": "runtime/policies/current/alpha_sitstand.onnx",
+      "url": "https://huggingface.co/pollen-robotics/microduck-policies/resolve/236d1835b03ac7b45d962efbf2fe3a6940206112/alpha_sitstand.onnx",
+      "sha256": "a6f102d9fd655782ba85bfffe18175c34621da719cffcdd673be7982a06fc254",
+      "bytes": 793695
+    },
+    {
+      "path": "runtime/policies/current/alpha_stand.onnx",
+      "url": "https://huggingface.co/pollen-robotics/microduck-policies/resolve/236d1835b03ac7b45d962efbf2fe3a6940206112/alpha_stand.onnx",
+      "sha256": "1569268713e40deea795dd2922dba50d3621e15a872855408b6b1b125b1c094b",
+      "bytes": 793705
+    },
+    {
+      "path": "runtime/policies/current/alpha_walking.onnx",
+      "url": "https://huggingface.co/pollen-robotics/microduck-policies/resolve/236d1835b03ac7b45d962efbf2fe3a6940206112/alpha_walking.onnx",
+      "sha256": "e36332d383997d51401897734cd3e79cf5038406feddb18b4d57ecfb141daa6c",
+      "bytes": 793705
+    },
+    {
+      "path": "runtime/policies/current/ball_kick_left.onnx",
+      "url": "https://huggingface.co/pollen-robotics/microduck-policies/resolve/236d1835b03ac7b45d962efbf2fe3a6940206112/ball_kick_left.onnx",
+      "sha256": "d6928284dccd3dd61e08bf2f760effa74309fbefd97b2b31afb2a60f526d196a",
+      "bytes": 793685
+    },
+    {
+      "path": "runtime/policies/current/ball_kick_right.onnx",
+      "url": "https://huggingface.co/pollen-robotics/microduck-policies/resolve/236d1835b03ac7b45d962efbf2fe3a6940206112/ball_kick_right.onnx",
+      "sha256": "147a32c388c6b19111b3ac3b550a9a6dc8b8bf267118af4d8c3712522eedb5af",
+      "bytes": 793685
+    },
+    {
+      "path": "runtime/policies/current/manifest.json",
+      "url": "https://huggingface.co/pollen-robotics/microduck-policies/resolve/236d1835b03ac7b45d962efbf2fe3a6940206112/manifest.json",
+      "sha256": "5c6a73f95f388f131aaef570f6113f0d36b84a72d5755662cd57e67adf7fd24c",
+      "bytes": 2638
+    },
+    {
+      "path": "runtime/policies/current/roller.onnx",
+      "url": "https://huggingface.co/pollen-robotics/microduck-policies/resolve/236d1835b03ac7b45d962efbf2fe3a6940206112/roller.onnx",
+      "sha256": "7b581097a9bc4782a695fd7654edb0c565649ad593ae439563ddf4b2b2e8a8c7",
+      "bytes": 793934
+    },
+    {
+      "path": "runtime/policies/current/roller_crouch.onnx",
+      "url": "https://huggingface.co/pollen-robotics/microduck-policies/resolve/236d1835b03ac7b45d962efbf2fe3a6940206112/roller_crouch.onnx",
+      "sha256": "a1a084be240469c76ac9d3fa44d4792f16d4b1da60398b3ecd3cfc5e2244d990",
+      "bytes": 793685
+    },
+    {
+      "path": "runtime/policies/current/roulade.onnx",
+      "url": "https://huggingface.co/pollen-robotics/microduck-policies/resolve/236d1835b03ac7b45d962efbf2fe3a6940206112/roulade.onnx",
+      "sha256": "3d60da08fc13f29c1b57f41977aa898132c0d60042100149d8e775affcbca32b",
+      "bytes": 793685
+    },
+    {
+      "path": "runtime/policies/current/velstand.onnx",
+      "url": "https://huggingface.co/pollen-robotics/microduck-policies/resolve/236d1835b03ac7b45d962efbf2fe3a6940206112/velstand.onnx",
+      "sha256": "ce894d30b3343036d499bfac1102bdaa58d59a21c1b58401ecb70fb6a2f63e0a",
+      "bytes": 793705
+    }
+  ]
+}

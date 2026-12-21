@@ -1,0 +1,51 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+version = 1
+
+# Exact paths: new files require an explicit ownership and license decision.
+# Runtime prompts and non-commentable formats keep their original bytes.
+[[annotations]]
+path = [
+    "SOUL.md",
+    "config/live-control.json",
+    "config/model-assets.json",
+    "config/models/jetson-hil.json",
+    "config/models/jetson-backend.json",
+    "config/models/qwen-0.8b-q8.json",
+    "config/models/qwen-2b-q4.json",
+    "config/models/rtx-pro.json",
+    "config/models/rtx-spark.json",
+    "config/physical-control.json",
+    "config/simulation-control.json",
+    "plugins/microduck/direct-tools.json",
+    "plugins/microduck/tools.json",
+    "skills/README.md",
+    "skills/microduck-debug/SKILL.md",
+    "skills/microduck-debug/references/camera-recovery.md",
+    "skills/operate-supervised/SKILL.md",
+    "skills/operate/SKILL.md",
+    "sim/pollen/onnxruntime-version",
+    "sim/pollen/pollen-revision",
+    "sim/data/CafeSign.png",
+    "sim/data/Start.png",
+    "sim/data/assets.json",
+    "sim/data/office_cafe.usdz",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved."
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ["THIRD-PARTY-NOTICES.md", "docs/release-evidence.md"]
+precedence = "closest"
+SPDX-FileCopyrightText = "Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved."
+SPDX-License-Identifier = "Apache-2.0"
+SPDX-FileComment = "Project-authored documentation; named third-party materials retain their own stated terms."
+
+[[annotations]]
+path = "CONTRIBUTING.md"
+precedence = "override"
+SPDX-FileCopyrightText = ["Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.", "Copyright (C) 2004, 2006 The Linux Foundation and its contributors."]
+SPDX-License-Identifier = "Apache-2.0 AND LicenseRef-DCO-1.1-Document"
+SPDX-FileComment = "Project contribution instructions plus the verbatim DCO document and its copying permission."

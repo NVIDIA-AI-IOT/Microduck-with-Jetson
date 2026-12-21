@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+name: microduck
+version: 1.0.0
+description: MicroDuck live camera and supervised robot control tools
+author: adsahu-nv
+provides_tools:
+  - robot_status
+  - robot_action
+  - play_sound
+  - inspect_scene

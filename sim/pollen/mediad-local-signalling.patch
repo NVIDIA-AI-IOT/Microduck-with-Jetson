@@ -1,0 +1,13 @@
+diff --git a/mediad/src/pipeline.rs b/mediad/src/pipeline.rs
+--- a/mediad/src/pipeline.rs
++++ b/mediad/src/pipeline.rs
+@@ -569,6 +569,8 @@
+     sink.set_property("run-signalling-server", true);
+     sink.set_property("signalling-server-host", host);
+     sink.set_property("signalling-server-port", port);
+-
++    let signaller = sink.property::<gst::glib::Object>("signaller");
++    signaller.set_property("uri", format!("ws://127.0.0.1:{port}"));
++
+     // Who this robot is, handed to every peer in the signalling server's `list` answer — so a
+     // client knows which robot it found before it negotiates anything. [`crate::producer`] is what

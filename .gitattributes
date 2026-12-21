@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+scripts/models/serve_qwen.sh text eol=lf
+
+# Unified patches represent blank context lines with a single leading space.
+sim/pollen/*.patch whitespace=-blank-at-eol

@@ -1,0 +1,52 @@
+SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-License-Identifier: Apache-2.0
+
+Microduck-with-Jetson
+
+NVIDIA-authored files carrying Apache-2.0 notices are covered by the accompanying
+Apache license. Third-party content retains the terms described below.
+Separately downloaded assets and models retain their own terms; see
+docs/licensing.md for the scope of the repository's licensing metadata.
+
+TUM RGB-D benchmark recording
+-----------------------------
+The archived recorded-video lab used the separately downloaded freiburg2_pioneer_slam
+RGB preview. Attribution: TUM RGB-D benchmark,
+J. Sturm et al. (2012), CC BY 4.0.
+Citation: J. Sturm, N. Engelhard, F. Endres, W. Burgard and D. Cremers,
+A Benchmark for the Evaluation of RGB-D SLAM Systems, IROS, 2012.
+Source and terms: https://cvg.cit.tum.de/data/datasets/rgbd-dataset#license
+Historical license text: https://creativecommons.org/licenses/by/4.0/legalcode.en
+The recording and conversion artifacts are not included in this source release.
+
+Pollen Robotics source patches
+-----------------------------
+sim/pollen/mediad-local-signalling.patch
+contains upstream Pollen Robotics source context and NVIDIA changes to use
+the local signalling URI. The upstream revision is
+56424efe58b7de40efcf3b2d3a5cd169ee83a182 and uses Apache-2.0.
+Source: https://github.com/pollen-robotics/microduck/tree/56424efe58b7de40efcf3b2d3a5cd169ee83a182
+License text: LICENSES/Apache-2.0.txt
+
+sim/pollen/follow-optional-duck.patch contains upstream Pollen Robotics source
+context and NVIDIA changes to let person following explicitly disable the
+optional duck detector veto. Its upstream revision is
+65d691407d802aa4b2725310d7a79003706d5ccd and uses Apache-2.0.
+Source: https://github.com/pollen-robotics/microduck/tree/65d691407d802aa4b2725310d7a79003706d5ccd
+License text: LICENSES/Apache-2.0.txt
+
+Current HIL dependencies and models
+-----------------------------------
+See THIRD-PARTY-NOTICES.md for the installed runtime revisions, applicable
+license references and attribution, model cards, assets, and distribution scope.
+The Pollen patch attributions above identify their source context; the current
+installed Pollen runtime is separately identified in that inventory.
+
+Jetson AI Lab hardware illustration
+-----------------------------------
+static/images/jetson-orin-nano.png is an unchanged copy of
+public/images/hero/isometric_jon-devkit.png from NVIDIA-AI-IOT/jetson-ai-lab.
+Copyright (c) 2023-2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Source: https://github.com/NVIDIA-AI-IOT/jetson-ai-lab/blob/cdf7aff9fd343db6ac26f4a0c337c276be92f677/public/images/hero/isometric_jon-devkit.png
+Original terms: https://github.com/NVIDIA-AI-IOT/jetson-ai-lab/blob/cdf7aff9fd343db6ac26f4a0c337c276be92f677/LICENSE
+License text: LICENSES/MIT.txt

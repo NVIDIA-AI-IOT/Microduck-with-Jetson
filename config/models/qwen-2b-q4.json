@@ -1,0 +1,46 @@
+{
+  "name": "qwen-2b-q4",
+  "description": "Jetson Orin Nano legacy stack: Qwen3.5-2B Q4 in llama.cpp and the Cosmos3-Edge INT4 TensorRT engine.",
+  "roles": {
+    "llm": {
+      "api": "openai-chat",
+      "base_url": "http://127.0.0.1:18080/v1",
+      "model": "qwen3.5-2b",
+      "service": "llm",
+      "context_check": "llamacpp-props",
+      "thinking": false,
+      "sampling": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0
+      }
+    },
+    "vlm": {
+      "api": "native-trt",
+      "model": "cosmos3-edge-int4-awq",
+      "cosmos_root": "{root}/data/cosmos3-edge-basic"
+    }
+  },
+  "services": {
+    "llm": {
+      "kind": "process",
+      "command": [
+        "{root}/scripts/models/serve_qwen.sh",
+        "2b",
+        "--model",
+        "{model_dir}/Qwen3.5-2B-Q4_0.gguf",
+        "--context",
+        "{context}"
+      ],
+      "min_available_mib": 2500,
+      "startup_timeout_s": 120,
+      "requires": [
+        "{model_dir}/Qwen3.5-2B-Q4_0.gguf"
+      ]
+    }
+  },
+  "model_dir": "data/jetson-runtime/models"
+}

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1195" viewBox="0 0 1800 1195" role="img" aria-labelledby="title desc">
+<title id="title">Microduck with Jetson</title><desc id="desc">Microduck dashboard, Jetson agent and model services, and the Isaac Sim workstation.</desc>
+<defs>
+  <marker id="g-end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#76B900" /></marker>
+  <marker id="s-end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#657789" /></marker>
+</defs>
+<rect width="1800" height="1195" fill="white" />
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="64" y="67" font-size="40" font-weight="700" fill="#202B32" text-anchor="start">Microduck with Jetson</text>
+<g transform="translate(0,-40)"><rect x="60" y="365" width="1680" height="490" rx="9" fill="#F4F6F7" stroke="#76B900" stroke-width="1.6" />
+<path d="M 68 367 L 68 853" stroke="#76B900" stroke-width="8" />
+<text x="900.0" y="404" font-size="28" font-weight="700" fill="#202B32" text-anchor="middle">NVIDIA Jetson</text>
+<text x="900.0" y="436" font-size="20" font-weight="400" fill="#526473" text-anchor="middle">Hermes application, on-device models and robot services</text>
+<rect x="1110" y="975" width="630" height="220" rx="9" fill="#F4F6F7" stroke="#76B900" stroke-width="1.6" />
+<path d="M 1118 977 L 1118 1193" stroke="#76B900" stroke-width="8" />
+<text x="1425.0" y="1014" font-size="28" font-weight="700" fill="#202B32" text-anchor="middle">RTX workstation</text>
+<path d="M 310 290 L 310 510" fill="none" stroke="#76B900" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#g-end)" marker-start="url(#g-end)" />
+<rect x="328" y="319" width="322.28000000000003" height="28" rx="3" fill="white" stroke="none" stroke-width="1.5" />
+<text x="336" y="337" font-size="19" font-weight="400" fill="#526473" text-anchor="start">Commands · replies · live views</text>
+<path d="M 520 550 L 600 550 L 600 518 L 680 518" fill="none" stroke="#657789" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#s-end)" marker-start="url(#s-end)" />
+<rect x="559.24" y="471" width="81.52" height="27" rx="3" fill="#F4F6F7" stroke="none" stroke-width="1.5" />
+<text x="600" y="488" font-size="18" font-weight="400" fill="#526473" text-anchor="middle">LLM API</text>
+<path d="M 520 650 L 600 650 L 600 755 L 680 755" fill="none" stroke="#657789" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#s-end)" marker-start="url(#s-end)" />
+<rect x="540.52" y="704" width="118.96000000000001" height="27" rx="3" fill="#F4F6F7" stroke="none" stroke-width="1.5" />
+<text x="600" y="721" font-size="18" font-weight="400" fill="#526473" text-anchor="middle">Vision tool</text>
+<path d="M 520 600 L 1270 600" fill="none" stroke="#76B900" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#g-end)" marker-start="url(#g-end)" />
+<rect x="719.04" y="619" width="351.92" height="28" rx="3" fill="#F4F6F7" stroke="none" stroke-width="1.5" />
+<text x="895" y="637" font-size="19" font-weight="400" fill="#526473" text-anchor="middle">Actions · robot frames · telemetry</text>
+<path d="M 1480 675 L 1480 715" fill="none" stroke="#76B900" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#g-end)" marker-start="url(#g-end)" />
+<path d="M 1480 815 L 1480 975" fill="none" stroke="#76B900" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#g-end)" marker-start="url(#g-end)" />
+<rect x="1241.4" y="886" width="213.6" height="28" rx="3" fill="white" stroke="none" stroke-width="1.5" />
+<text x="1455" y="904" font-size="19" font-weight="400" fill="#526473" text-anchor="end">Native HIL interface</text>
+<rect x="1152.48" y="916" width="302.52" height="28" rx="3" fill="white" stroke="none" stroke-width="1.5" />
+<text x="1455" y="934" font-size="19" font-weight="400" fill="#526473" text-anchor="end">Motion · camera · sensor data</text>
+<rect x="100" y="160" width="420" height="130" rx="8" fill="white" stroke="#CAD4DC" stroke-width="1.5" />
+<text x="310.0" y="197.3" font-size="26" font-weight="700" fill="#202B32" text-anchor="middle">Microduck dashboard</text>
+<text x="310.0" y="234.3" font-size="21" font-weight="400" fill="#526473" text-anchor="middle">Chat · views · tool activity</text>
+<text x="310.0" y="263.3" font-size="21" font-weight="400" fill="#526473" text-anchor="middle">Robot + Jetson telemetry</text>
+<rect x="100" y="510" width="420" height="180" rx="8" fill="white" stroke="#76B900" stroke-width="1.5" />
+<text x="310.0" y="572.3" font-size="26" font-weight="700" fill="#202B32" text-anchor="middle">Hermes Agent</text>
+<text x="310.0" y="609.3" font-size="21" font-weight="400" fill="#526473" text-anchor="middle">Application backend</text>
+<text x="310.0" y="638.3" font-size="21" font-weight="400" fill="#526473" text-anchor="middle">Tool orchestration + replies</text>
+<rect x="680" y="460" width="430" height="115" rx="8" fill="white" stroke="#CAD4DC" stroke-width="1.5" />
+<text x="895.0" y="504.3" font-size="26" font-weight="700" fill="#202B32" text-anchor="middle">Language model</text>
+<text x="895.0" y="541.3" font-size="20" font-weight="400" fill="#526473" text-anchor="middle">Nemotron E2B</text>
+<rect x="680" y="690" width="430" height="130" rx="8" fill="white" stroke="#CAD4DC" stroke-width="1.5" />
+<text x="895.0" y="741.8" font-size="26" font-weight="700" fill="#202B32" text-anchor="middle">Vision model</text>
+<text x="895.0" y="778.8" font-size="21" font-weight="400" fill="#526473" text-anchor="middle">Cosmos3-Edge INT4</text>
+<rect x="1270" y="525" width="420" height="150" rx="8" fill="white" stroke="#76B900" stroke-width="1.5" />
+<text x="1480.0" y="572.3" font-size="26" font-weight="700" fill="#202B32" text-anchor="middle">Robot connection service</text>
+<text x="1480.0" y="609.3" font-size="21" font-weight="400" fill="#526473" text-anchor="middle">Microduck Robot API</text>
+<text x="1480.0" y="638.3" font-size="21" font-weight="400" fill="#526473" text-anchor="middle">Control + observation interface</text>
+<rect x="1270" y="715" width="420" height="100" rx="8" fill="white" stroke="#CAD4DC" stroke-width="1.5" />
+<text x="1480.0" y="751.5" font-size="25" font-weight="700" fill="#202B32" text-anchor="middle">Pollen services</text>
+<text x="1480.0" y="788.5" font-size="20" font-weight="400" fill="#526473" text-anchor="middle">HIL control + camera / media</text>
+<text x="1425" y="1078" font-size="29" font-weight="700" fill="#202B32" text-anchor="middle">NVIDIA Isaac Sim</text>
+<text x="1425" y="1120" font-size="22" font-weight="400" fill="#526473" text-anchor="middle">Microduck · physics · RTX cameras</text>
+<text x="1425" y="1155" font-size="22" font-weight="400" fill="#526473" text-anchor="middle">Robot POV · IMU · ToF</text>
+<path d="M 1170 190 L 1226 190" fill="none" stroke="#76B900" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#g-end)" />
+<text x="1243" y="196" font-size="19" font-weight="400" fill="#526473" text-anchor="start">Commands, observations and UI data</text>
+<path d="M 1170 226 L 1226 226" fill="none" stroke="#657789" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#s-end)" />
+<text x="1243" y="232" font-size="19" font-weight="400" fill="#526473" text-anchor="start">Model inference</text>
+</g></g></svg>
